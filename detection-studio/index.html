@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGMAFORGE — Detection Engineering Automation Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">&Sigma;</div>
+        <div class="brand-text">
+          <span class="brand-word">SIGMAFORGE</span>
+          <span class="brand-sub">Detection Automation Studio</span>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Primary">
+        <button class="nav-item active" data-tab="studio" type="button">
+          <span class="nav-glyph" aria-hidden="true">&#x21C4;</span>
+          <span class="nav-label">Multi-Directional Logic Studio</span>
+        </button>
+        <button class="nav-item" data-tab="analyzer" type="button">
+          <span class="nav-glyph" aria-hidden="true">&#x2316;</span>
+          <span class="nav-label">Telemetry &amp; False-Positive Analyzer</span>
+        </button>
+        <button class="nav-item" data-tab="gitops" type="button">
+          <span class="nav-glyph" aria-hidden="true">&#x2699;</span>
+          <span class="nav-label">GitOps Pipeline Configurator</span>
+        </button>
+      </nav>
+
+      <footer class="sidebar-footer">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text">Engine online &middot; local session</span>
+      </footer>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <main class="main-area">
+      <header class="main-header">
+        <div class="header-left">
+          <h1 class="header-title" id="header-title">Multi-Directional Logic Studio</h1>
+          <p class="header-crumb" id="header-crumb">SIGMAFORGE / Studio / Translation</p>
+        </div>
+        <span class="header-badge" id="header-badge">4-WAY TRANSLATION</span>
+      </header>
+
+      <!-- ============ TAB 1: LOGIC STUDIO ============ -->
+      <section class="pane active" id="pane-studio" aria-labelledby="header-title">
+
+        <div class="meta-panel" id="meta-panel">
+          <button class="meta-toggle" id="meta-toggle" type="button" aria-expanded="false" aria-controls="meta-body">
+            <span class="meta-chevron" aria-hidden="true">&#x276F;</span>
+            <span class="meta-toggle-label">Metadata Context Panel</span>
+            <span class="meta-toggle-hint">product / service / category / title / description</span>
+          </button>
+          <div class="meta-body" id="meta-body">
+            <div class="meta-grid">
+              <div class="field">
+                <label for="meta-product">Log Source Product</label>
+                <input type="text" id="meta-product" placeholder="windows" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="meta-service">Service</label>
+                <input type="text" id="meta-service" placeholder="sysmon" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="meta-category">Category</label>
+                <input type="text" id="meta-category" list="category-list" placeholder="process_creation" autocomplete="off" />
+                <datalist id="category-list">
+                  <option value="process_creation"></option>
+                  <option value="network_connection"></option>
+                  <option value="file_event"></option>
+                  <option value="registry_event"></option>
+                  <option value="image_load"></option>
+                  <option value="dns_query"></option>
+                  <option value="ps_script"></option>
+                  <option value="logon"></option>
+                </datalist>
+              </div>
+              <div class="field">
+                <label for="meta-title">Rule Title</label>
+                <input type="text" id="meta-title" placeholder="Suspicious Encoded PowerShell" autocomplete="off" />
+              </div>
+              <div class="field field-wide">
+                <label for="meta-description">Description</label>
+                <textarea id="meta-description" rows="2" placeholder="What this analytic detects and why it matters"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <!-- INPUT editor -->
+          <div class="editor-panel">
+            <header class="editor-header">
+              <span class="editor-tag tag-input">INPUT</span>
+              <select id="input-lang" class="lang-select" aria-label="Input language">
+                <option value="sigma">Sigma (YAML)</option>
+                <option value="kql" selected>Microsoft Sentinel (KQL)</option>
+                <option value="spl">Splunk (SPL)</option>
+                <option value="elastalert">Elastalert2 (YAML)</option>
+                <option value="lucene">Lucene (query only)</option>
+              </select>
+            </header>
+            <div class="editor-wrap">
+              <div class="gutter" id="input-gutter" aria-hidden="true">1</div>
+              <textarea id="input-editor" class="code-area" spellcheck="false" wrap="off"
+                        aria-label="Input query editor" autocomplete="off"></textarea>
+            </div>
+            <p class="editor-status" id="input-status">Ready.</p>
+          </div>
+
+          <!-- Middle column -->
+          <div class="studio-middle">
+            <span class="flow-arrow" aria-hidden="true">&#x279C;</span>
+            <button class="swap-btn" id="swap-btn" type="button" title="Swap direction">&#x21C4;</button>
+          </div>
+
+          <!-- OUTPUT editor -->
+          <div class="editor-panel">
+            <header class="editor-header">
+              <span class="editor-tag tag-output">OUTPUT</span>
+              <select id="output-lang" class="lang-select" aria-label="Output language">
+                <option value="sigma" selected>Sigma (YAML)</option>
+                <option value="kql">Microsoft Sentinel (KQL)</option>
+                <option value="spl">Splunk (SPL)</option>
+                <option value="elastalert">Elastalert2 (YAML)</option>
+                <option value="lucene">Lucene (query only)</option>
+              </select>
+              <button class="mini-btn" id="copy-output" type="button">COPY</button>
+            </header>
+            <div class="editor-wrap">
+              <div class="gutter" id="output-gutter" aria-hidden="true">1</div>
+              <textarea id="output-editor" class="code-area" spellcheck="false" wrap="off" readonly
+                        aria-label="Translated output" autocomplete="off"></textarea>
+            </div>
+            <p class="editor-status" id="output-status">Awaiting translation.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 2: ANALYZER ============ -->
+      <section class="pane" id="pane-analyzer">
+        <div class="panel analyzer-panel">
+          <header class="panel-header">
+            <h2>Analytics Logic Input</h2>
+            <p class="panel-hint">Paste any KQL / SPL / Sigma / Elastalert2 rule for telemetry &amp; false-positive review.</p>
+          </header>
+          <div class="editor-wrap analyzer-wrap">
+            <div class="gutter" id="analyzer-gutter" aria-hidden="true">1</div>
+            <textarea id="analyzer-editor" class="code-area" spellcheck="false" wrap="off"
+                      aria-label="Analyzer input editor" autocomplete="off"></textarea>
+          </div>
+          <div class="analyzer-actions">
+            <button class="cta-btn" id="analyze-btn" type="button">&#x2316; Analyze Analytics Logic</button>
+            <span class="editor-status" id="analyzer-status"></span>
+          </div>
+        </div>
+        <div class="results-dash" id="analyzer-results" aria-live="polite"></div>
+      </section>
+
+      <!-- ============ TAB 3: GITOPS ============ -->
+      <section class="pane" id="pane-gitops">
+        <div class="panel gitops-panel">
+          <header class="panel-header">
+            <h2>Detection-as-Code Pipeline</h2>
+            <p class="panel-hint">Generate CI/CD workflow and deployment controller for your rules repository.</p>
+          </header>
+          <div class="gitops-grid">
+            <div class="field">
+              <label for="gitops-platform">Deployment Platform Target</label>
+              <select id="gitops-platform">
+                <option value="sentinel" selected>Microsoft Sentinel</option>
+                <option value="elastalert">Elastalert2 Cluster</option>
+              </select>
+              <p class="field-hint">SIEM backend the pipeline deploys detections into.</p>
+            </div>
+            <div class="field">
+              <label for="gitops-branch">Production Branch Name</label>
+              <input type="text" id="gitops-branch" value="main" autocomplete="off" />
+              <p class="field-hint">Merges to this branch trigger the deployment workflow.</p>
+            </div>
+            <div class="field">
+              <label for="gitops-rulesdir">Rules Folder Subdirectory</label>
+              <input type="text" id="gitops-rulesdir" value="rules/" autocomplete="off" />
+              <p class="field-hint">Repository path watched for detection rule changes.</p>
+            </div>
+            <div class="field">
+              <label for="gitops-arch">Pipeline Architecture Type</label>
+              <select id="gitops-arch">
+                <option value="single" selected>Standard Single-Tenant</option>
+                <option value="multitenant">Multi-Tenant JSON Blueprint</option>
+              </select>
+              <p class="field-hint">Single workspace, or fan-out across tenants via JSON map.</p>
+            </div>
+            <div class="field">
+              <label for="gitops-repo" id="gitops-repo-label">GitHub Repository</label>
+              <input type="text" id="gitops-repo" placeholder="org/detection-rules" autocomplete="off" />
+              <p class="field-hint" id="gitops-repo-hint">used in file headers &amp; push instructions</p>
+            </div>
+            <div class="field">
+              <label for="gitops-tenant" id="gitops-tenant-label">Azure Tenant ID</label>
+              <input type="text" id="gitops-tenant" placeholder="00000000-0000-0000-0000-000000000000" autocomplete="off" />
+              <p class="field-hint" id="gitops-tenant-hint">Deployment identity — injected as a literal (identifier, not a secret).</p>
+            </div>
+            <div class="field">
+              <label for="gitops-workspace" id="gitops-workspace-label">Sentinel Workspace Name/ID</label>
+              <input type="text" id="gitops-workspace" placeholder="sec-prod-workspace" autocomplete="off" />
+              <p class="field-hint" id="gitops-workspace-hint">Deployment target — seeded into workflow &amp; controller config.</p>
+            </div>
+            <div class="field">
+              <label for="gitops-format">Repository Rule Format</label>
+              <select id="gitops-format">
+                <option value="native" selected>Native queries (deploy as-is)</option>
+                <option value="sigma">Sigma YAML — convert in CI via sigma-cli</option>
+              </select>
+              <p class="field-hint">Sigma mode adds a pySigma (sigma-cli) conversion step to the workflow.</p>
+            </div>
+            <div class="field sentinel-only">
+              <label for="gitops-client">Azure Client ID (App Registration)</label>
+              <input type="text" id="gitops-client" placeholder="00000000-0000-0000-0000-000000000000" autocomplete="off" />
+              <p class="field-hint">Identifier only — the client <em>secret</em> always stays in GitHub Secrets.</p>
+            </div>
+            <div class="field sentinel-only">
+              <label for="gitops-subscription">Azure Subscription ID</label>
+              <input type="text" id="gitops-subscription" placeholder="00000000-0000-0000-0000-000000000000" autocomplete="off" />
+              <p class="field-hint">Used to build the Sentinel alertRules REST path.</p>
+            </div>
+            <div class="field sentinel-only">
+              <label for="gitops-rg">Resource Group</label>
+              <input type="text" id="gitops-rg" placeholder="rg-security-prod" autocomplete="off" />
+              <p class="field-hint">Resource group holding the Log Analytics workspace.</p>
+            </div>
+          </div>
+
+          <div class="tenant-editor" id="tenant-editor" hidden>
+            <div class="tenant-editor-head">
+              <span class="tenant-editor-title">Tenant Registry</span>
+              <button class="mini-btn" id="tenant-add" type="button">+ ADD TENANT</button>
+            </div>
+            <p class="field-hint">Each row becomes a <code>TENANTS</code> entry in the controller. Per-tenant credentials are referenced by <em>name</em> only (&lt;NAME&gt;_CLIENT_SECRET / &lt;NAME&gt;_TOKEN in GitHub Secrets). Leave empty to keep the Client_A/Client_B template.</p>
+            <div id="tenant-rows"></div>
+          </div>
+          <div class="gitops-actions">
+            <button class="cta-btn" id="generate-btn" type="button">&#x2699; Generate Infrastructure Assets</button>
+            <span class="editor-status" id="gitops-status"></span>
+          </div>
+        </div>
+
+        <div class="blueprint-grid" id="gitops-output" hidden>
+          <article class="blueprint-pane">
+            <header class="blueprint-header">
+              <span class="blueprint-file" id="bp-workflow-name">.github/workflows/deploy.yml</span>
+              <span class="blueprint-tools">
+                <button class="mini-btn" id="bp-workflow-copy" type="button">COPY</button>
+                <button class="mini-btn" id="bp-workflow-dl" type="button">DOWNLOAD</button>
+              </span>
+            </header>
+            <pre class="blueprint-code"><code id="bp-workflow-code"></code></pre>
+          </article>
+          <article class="blueprint-pane">
+            <header class="blueprint-header">
+              <span class="blueprint-file" id="bp-controller-name">scripts/deploy_rules.py</span>
+              <span class="blueprint-tools">
+                <button class="mini-btn" id="bp-controller-copy" type="button">COPY</button>
+                <button class="mini-btn" id="bp-controller-dl" type="button">DOWNLOAD</button>
+              </span>
+            </header>
+            <pre class="blueprint-code"><code id="bp-controller-code"></code></pre>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/parsers.js"></script>
+  <script src="js/emitters.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/blueprints.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
